@@ -1,26 +1,175 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────
+   Fort Valley Rising — Design System
+   Inspired by the SPARC 2025 civic seal
+   ───────────────────────────────────────────── */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core palette */
+  --navy-deep:    #0B2F5B;   /* primary — main backgrounds, dominant UI */
+  --navy-mid:     #1F4E79;   /* secondary — layered sections, depth */
+  --gold:         #D4AF37;   /* accent — text, borders, icons, highlights */
+  --gold-light:   #E6C766;   /* highlight — hover states, subtle emphasis */
+  --bg-light:     #F2F2F2;   /* page backgrounds, high-contrast surfaces */
+
+  /* Neutral scale */
+  --neutral-50:   #F9FAFB;
+  --neutral-100:  #F2F2F2;
+  --neutral-200:  #E2E8F0;
+  --neutral-600:  #5C5C5C;
+  --neutral-800:  #333333;
+  --neutral-900:  #1a1a1a;
+
+  /* Semantic aliases (used by Tailwind theme) */
+  --background:   var(--bg-light);
+  --foreground:   var(--neutral-900);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-background:   var(--background);
+  --color-foreground:   var(--foreground);
+  --font-sans:          var(--font-geist-sans);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Brand tokens */
+  --color-navy-deep:    var(--navy-deep);
+  --color-navy-mid:     var(--navy-mid);
+  --color-gold:         var(--gold);
+  --color-gold-light:   var(--gold-light);
+  --color-bg-light:     var(--bg-light);
+
+  /* Neutrals */
+  --color-neutral-50:   var(--neutral-50);
+  --color-neutral-100:  var(--neutral-100);
+  --color-neutral-200:  var(--neutral-200);
+  --color-neutral-600:  var(--neutral-600);
+  --color-neutral-800:  var(--neutral-800);
+  --color-neutral-900:  var(--neutral-900);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ── Typography ──────────────────────────────── */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* ── Button system ───────────────────────────── */
+
+/* Primary: gold on navy */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--gold);
+  padding: 0.625rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--navy-deep);
+  letter-spacing: 0.01em;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+}
+.btn-primary:hover  { background-color: var(--gold-light); box-shadow: 0 4px 12px rgba(212,175,55,.35); }
+.btn-primary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Secondary: navy outline */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1.5px solid var(--gold);
+  padding: 0.625rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--gold);
+  background-color: transparent;
+  letter-spacing: 0.01em;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.btn-secondary:hover { background-color: var(--gold); color: var(--navy-deep); }
+.btn-secondary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Ghost: white text on dark */
+.btn-ghost {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  transition: color 150ms ease;
+}
+.btn-ghost:hover { color: var(--gold-light); }
+
+/* ── Card system ─────────────────────────────── */
+.card {
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 1px 3px rgba(11,47,91,.08);
+  border: 1px solid rgba(212,175,55,.2);
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+.card:hover {
+  box-shadow: 0 8px 24px rgba(11,47,91,.12);
+  transform: translateY(-2px);
+}
+
+/* ── Icon badge ──────────────────────────────── */
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  width: 3rem;
+  border-radius: 0.75rem;
+  background-color: rgba(11,47,91,.08);
+  color: var(--navy-mid);
+}
+
+/* ── Stat card ───────────────────────────────── */
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--gold);
+}
+.stat-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--neutral-600);
+  margin-top: 0.25rem;
+}
+
+/* ── Section divider ─────────────────────────── */
+.section-divider {
+  height: 3px;
+  width: 3rem;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+  border-radius: 9999px;
+  margin: 0.75rem auto 0;
+}
+
+/* ── Gold gradient text ──────────────────────── */
+.text-gold-gradient {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Gradient backgrounds ────────────────────── */
+.bg-navy-gradient {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+}
+.bg-gold-gradient {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+}
+
+/* ── Smooth scroll ───────────────────────────── */
+html {
+  scroll-behavior: smooth;
 }
